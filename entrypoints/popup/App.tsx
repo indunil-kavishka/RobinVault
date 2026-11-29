@@ -424,6 +424,7 @@ function Cloud({ cloud, syncMsg, onBack, onSignedIn, onSignOut, onSync, onOverwr
           {err && <p className="err">{err}</p>}
           {info && <p className="muted">{info}</p>}
           <button className="primary" disabled={busy || !firebaseConfigured()}>{busy ? 'Please wait…' : 'Sign in'}</button>
+          <p className="muted">First time using Cloud Sync? Tap <b>Create a new account</b> below to register.</p>
           <button type="button" className="link" disabled={busy || !firebaseConfigured()} onClick={() => submit(true)}>Create a new account</button>
           <button type="button" className="link" onClick={forgot}>Forgot account password?</button>
         </form>
