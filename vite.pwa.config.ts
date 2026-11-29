@@ -19,6 +19,7 @@ const CSP = [
 
 export default defineConfig(({ command }) => ({
   root: 'pwa',
+  envDir: '..',
   base: './',
   plugins: [
     react(),
