@@ -2,3 +2,6 @@ node_modules
 .output
 .wxt
 dist-pwa
+.env
+.env.*
+!.env.example

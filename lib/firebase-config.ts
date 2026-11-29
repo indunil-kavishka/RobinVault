@@ -1,12 +1,11 @@
-// Paste the two values from Firebase console:
-// Project settings > General > Your apps > Web app > firebaseConfig.
-// The apiKey is NOT a secret (Firebase web keys are public identifiers);
-// your data is protected by the Firestore rules, not by hiding this key.
-// NEVER paste a service-account / private-key JSON here.
+// Values are loaded from .env (see .env.example).
+// Copy .env.example to .env and paste your Firebase apiKey and projectId.
 export const FIREBASE = {
-  apiKey: 'AIzaSyCAMlJl_oEEylt9re0GrZn-wYmkiyoj3Ow',
-  projectId: 'robinvault',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || '',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || '',
 };
 
 export const firebaseConfigured = () =>
-  !FIREBASE.apiKey.startsWith('PASTE') && !FIREBASE.projectId.startsWith('PASTE');
+  Boolean(FIREBASE.apiKey && FIREBASE.projectId) &&
+  !FIREBASE.apiKey.startsWith('PASTE') &&
+  !FIREBASE.projectId.startsWith('PASTE');
